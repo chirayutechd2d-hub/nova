@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>Nova — AI Chat</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><span>nova</span></div>
+      <button class="new-chat" id="newChat"><span>＋</span> New chat</button>
+      <div class="history-label">RECENTS</div>
+      <div class="history-list" id="historyList"></div>
+      <div class="sidebar-bottom">
+        <div class="profile"><div class="avatar">N</div><div><strong>Nova AI</strong><small>Powered by Groq</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="model-pill"><span class="status-dot"></span> Nova <span class="model-muted">· AI assistant</span></div>
+        <button class="clear-button" id="clearChat" title="Clear current chat">↻ <span>Clear</span></button>
+      </header>
+
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <p class="eyebrow">YOUR AI ASSISTANT</p>
+          <h1>What can I help<br><span>you with today?</span></h1>
+          <p class="welcome-sub">Ask anything. Explore ideas. Build something great.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain how artificial intelligence works in simple terms."><span>✧</span><b>Learn something</b><small>Explain a complex topic simply</small></button>
+            <button class="suggestion" data-prompt="Give me 5 creative project ideas I can build."><span>⌘</span><b>Brainstorm ideas</b><small>Turn a thought into a plan</small></button>
+            <button class="suggestion" data-prompt="Help me write a clean Python program that…"><span>⟨/⟩</span><b>Write code</b><small>Build and debug projects</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="Message Nova..." aria-label="Message Nova"></textarea>
+          <button class="send-button" id="sendButton" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <p class="disclaimer">Nova can make mistakes. Check important information.</p>
+      </footer>
+    </main>
+  </div>
+  <div class="mobile-backdrop" id="backdrop"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
